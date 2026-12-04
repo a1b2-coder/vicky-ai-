@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vicky AI | Powered by ABNEX AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#070b16;color:#edf4ff;
+ font-family:Inter,Arial,sans-serif;
+ height:100vh;display:flex;overflow:hidden
+}
+.sidebar{
+ width:270px;background:#0d1424;border-right:1px solid #202b40;
+ padding:22px;display:flex;flex-direction:column;gap:22px
+}
+.brand{font-size:22px;font-weight:800;color:#fff}
+.brand span{color:#29d9f5}
+.power{font-size:11px;color:#8b9bb5;margin-top:6px}
+.owner{padding:15px;border:1px solid #25455c;
+ background:#111f31;border-radius:14px;font-size:13px}
+.owner b{color:#37dff5}
+.section{font-size:11px;color:#8294ae;letter-spacing:2px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode,.quick,.clear{
+ background:#131e31;border:1px solid #263750;color:#dceaff;
+ padding:11px;border-radius:10px;cursor:pointer
+}
+.mode.active{border-color:#22d3ee;color:#22d3ee}
+.quick{width:100%;text-align:left;margin-top:8px;font-size:12px}
+.clear{margin-top:auto;color:#ff9b9b}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{padding:19px 25px;border-bottom:1px solid #202b40;
+ display:flex;justify-content:space-between;align-items:center}
+header small{color:#7e91ac}
+#chat{flex:1;overflow:auto;padding:25px;display:flex;
+ flex-direction:column;gap:20px}
+.message{max-width:780px;width:fit-content;padding:15px 18px;
+ border-radius:15px;line-height:1.65;white-space:pre-wrap}
+.user{align-self:flex-end;background:#12334a;border:1px solid #1e617d}
+.bot{align-self:flex-start;background:#111c2e;border:1px solid #25354d}
+.composer{padding:18px 24px 25px;border-top:1px solid #202b40}
+form{max-width:900px;margin:auto;display:flex;gap:10px;
+ background:#111c2e;border:1px solid #30445f;padding:10px;border-radius:15px}
+textarea{flex:1;resize:none;background:transparent;color:white;
+ border:0;outline:0;padding:10px;font:inherit;max-height:130px}
+button:disabled{opacity:.5;cursor:not-allowed}
+#send{background:linear-gradient(120deg,#22d3ee,#8b5cf6);
+ border:0;border-radius:10px;padding:0 20px;font-weight:bold;cursor:pointer}
+@media(max-width:700px){
+ .sidebar{display:none}
+ header{padding:15px}
+ #chat{padding:15px}
+ .composer{padding:12px}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+ <div>
+  <div class="brand">VICKY <span>AI</span></div>
+  <div class="power">POWERED BY ABNEX AI</div>
+ </div>
+ <div class="owner">
+  <b>● SYSTEM ONLINE</b><br><br>
+  Personal AI Assistant<br>
+  Created by Vicky
+ </div>
+ <div>
+  <div class="section">PERSONALITY MODE</div>
+  <div class="modes">
+   <button class="mode active" data-mode="Helpful">Helpful</button>
+   <button class="mode" data-mode="Creative">Creative</button>
+   <button class="mode" data-mode="Concise">Concise</button>
+   <button class="mode" data-mode="Technical">Technical</button>
+  </div>
+ </div>
+ <div>
+  <div class="section">QUICK PROMPTS</div>
+  <button class="quick" data-prompt="Give me five futuristic AI project ideas.">Generate AI ideas</button>
+  <button class="quick" data-prompt="Teach me Python step by step.">Learn Python</button>
+  <button class="quick" data-prompt="Explain quantum physics simply.">Explore science</button>
+  <button class="quick" data-prompt="Help me build a website.">Build a website</button>
+ </div>
+ <button class="clear" id="clear">Clear conversation</button>
+ <div class="power">VICKY AI © 2026<br>Powered by ABNEX AI</div>
+</aside>
+
+<main>
+<header>
+ <div><b>Vicky AI</b><br><small>Powered by ABNEX AI</small></div>
+ <small id="modeLabel">Mode: Helpful</small>
+</header>
+
+<div id="chat"></div>
+
+<div class="composer">
+ <form id="form">
+  <textarea id="prompt" rows="1" placeholder="Ask Vicky AI anything..."></textarea>
+  <button id="send" type="submit">SEND ➤</button>
+ </form>
+</div>
+</main>
+
+<script>
+const chat=document.getElementById('chat');
+const form=document.getElementById('form');
+const promptBox=document.getElementById('prompt');
+const send=document.getElementById('send');
+const STORAGE='vicky_abnex_history';
+let mode='Helpful';
+let history=[];
+
+function addMessage(role,text,save=true){
+ const el=document.createElement('div');
+ el.className='message '+(role==='user'?'user':'bot');
+ el.textContent=text;
+ chat.appendChild(el);
+ chat.scrollTop=chat.scrollHeight;
+ if(save){
+  history.push({role:role==='user'?'user':'assistant',content:text});
+  localStorage.setItem(STORAGE,JSON.stringify(history));
+ }
+ return el;
+}
+
+function welcome(){
+ addMessage('assistant',
+ 'Welcome to Vicky AI!\\nPowered by ABNEX AI.\\n\\nI am ready to help you with coding, science, creativity and much more. What would you like to explore?');
+}
+
+try{
+ history=JSON.parse(localStorage.getItem(STORAGE)||'[]');
+}catch(e){history=[]}
+
+if(history.length){
+ history.forEach(m=>addMessage(m.role,m.content,false));
+}else welcome();
+
+document.querySelectorAll('.mode').forEach(btn=>{
+ btn.onclick=()=>{
+  mode=btn.dataset.mode;
+  document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('modeLabel').textContent='Mode: '+mode;
+ };
+});
+
+document.querySelectorAll('.quick').forEach(btn=>{
+ btn.onclick=()=>{
+  promptBox.value=btn.dataset.prompt;
+  form.requestSubmit();
+ };
+});
+
+document.getElementById('clear').onclick=()=>{
+ if(!confirm('Clear all chat history?'))return;
+ history=[];
+ localStorage.removeItem(STORAGE);
+ chat.innerHTML='';
+ welcome();
+};
+
+form.onsubmit=async e=>{
+ e.preventDefault();
+ const text=promptBox.value.trim();
+ if(!text||send.disabled)return;
+
+ addMessage('user',text);
+ promptBox.value='';
+ send.disabled=true;
+ send.textContent='...';
+ const loading=addMessage('assistant','Vicky AI is thinking...');
+
+ try{
+  const response=await fetch('/.netlify/functions/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({
+    message:text,
+    mode:mode,
+    history:history.slice(-21,-1)
+   })
+  });
+
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'AI service unavailable');
+
+  loading.textContent=data.reply||'No response received.';
+  history[history.length-1].content=loading.textContent;
+  localStorage.setItem(STORAGE,JSON.stringify(history));
+
+ }catch(error){
+  loading.textContent='Connection error: '+error.message+
+  '\\n\\nPlease check the Netlify Function and Gemini API configuration.';
+  history[history.length-1].content=loading.textContent;
+  localStorage.setItem(STORAGE,JSON.stringify(history));
+ }finally{
+  send.disabled=false;
+  send.textContent='SEND ➤';
+  promptBox.focus();
+ }
+};
+
+promptBox.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!e.shiftKey){
+  e.preventDefault();
+  form.requestSubmit();
+ }
+});
+</script>
+</body>
+</html>
