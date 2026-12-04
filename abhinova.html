@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABHINOVA AI | ABNEX AI</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#070b19;
+ --panel:#101a32;
+ --cyan:#55e5ff;
+ --purple:#9b79ff;
+ --text:#edf4ff;
+ --muted:#91a1bd;
+}
+body{
+ margin:0;
+ height:100vh;
+ overflow:hidden;
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 10% 10%,#31216a66,transparent 40%),
+ radial-gradient(ellipse at 90% 90%,#006a9d44,transparent 40%),
+ var(--bg);
+}
+.app{height:100vh;display:flex;padding:15px;gap:15px}
+.sidebar{
+ width:245px;flex-shrink:0;padding:22px;
+ border:1px solid #ffffff16;border-radius:22px;
+ background:#0c1429dd;backdrop-filter:blur(20px);
+ display:flex;flex-direction:column;
+}
+.logo{
+ font-size:25px;font-weight:900;letter-spacing:2px;
+ background:linear-gradient(90deg,#fff,var(--cyan),var(--purple));
+ color:transparent;background-clip:text;
+}
+.sub{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:7px}
+.new{
+ margin-top:35px;padding:14px;border-radius:12px;
+ border:1px solid #55e5ff55;background:#152544;
+ color:white;cursor:pointer;font-weight:bold
+}
+.section{font-size:11px;letter-spacing:2px;color:#7789a9;margin:30px 0 12px}
+.history{flex:1;overflow:auto}
+.history div{
+ padding:11px;border-radius:10px;font-size:13px;
+ color:#b9c8e4;cursor:pointer;overflow:hidden;
+ white-space:nowrap;text-overflow:ellipsis
+}
+.history div:hover{background:#1c2b49}
+.footer{font-size:11px;line-height:1.9;color:#8293b2;border-top:1px solid #ffffff18;padding-top:15px}
+.main{
+ flex:1;min-width:0;display:flex;flex-direction:column;
+ border:1px solid #ffffff1c;border-radius:22px;
+ background:#091326c9;backdrop-filter:blur(20px);overflow:hidden
+}
+header{
+ min-height:78px;padding:15px 22px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;border-bottom:1px solid #ffffff18
+}
+.brand{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.mark{
+ width:43px;height:43px;border-radius:14px;
+ display:grid;place-items:center;font-size:23px;
+ color:#fff;background:linear-gradient(135deg,#176a9b,#7043c4);
+ box-shadow:0 0 25px #55cfff44
+}
+.name{font-size:18px;font-weight:900;letter-spacing:1px}
+.by{font-size:11px;color:var(--cyan);border-left:1px solid #66718c;padding-left:12px}
+.online{font-size:11px;color:#78e9b4}
+.online:before{content:"";display:inline-block;width:7px;height:7px;background:#5be9a8;border-radius:50%;margin-right:7px}
+.messages{flex:1;overflow:auto;padding:30px max(18px,calc((100% - 850px)/2))}
+.welcome{margin:12vh auto 0;text-align:center;max-width:650px}
+.hero{
+ width:78px;height:78px;margin:auto;border-radius:25px;
+ display:grid;place-items:center;font-size:35px;
+ background:linear-gradient(135deg,#155a85,#683eac);
+ box-shadow:0 0 55px #6c5aff55
+}
+h1{
+ font-size:clamp(30px,5vw,46px);
+ background:linear-gradient(90deg,#fff,#55e5ff,#b99aff);
+ color:transparent;background-clip:text;margin:25px 0 12px
+}
+.welcome p{color:var(--muted);font-size:14px;line-height:1.8}
+.suggestions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.suggestions button{
+ padding:12px 15px;border-radius:12px;
+ border:1px solid #ffffff20;background:#15213b;
+ color:#dce9ff;cursor:pointer
+}
+.suggestions button:hover{border-color:var(--cyan)}
+.message{display:flex;gap:12px;margin:0 auto 22px;max-width:850px}
+.message.user{flex-direction:row-reverse}
+.avatar{
+ width:35px;height:35px;flex-shrink:0;border-radius:11px;
+ display:grid;place-items:center;background:#20375d
+}
+.user .avatar{background:#54387e}
+.bubble{
+ max-width:85%;padding:14px 17px;border-radius:5px 16px 16px 16px;
+ background:#14223d;border:1px solid #ffffff18;
+ line-height:1.7;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere
+}
+.user .bubble{background:#29244d;border-radius:16px 5px 16px 16px}
+.composer-area{padding:15px 20px 18px;border-top:1px solid #ffffff18}
+.composer{
+ max-width:850px;margin:auto;display:flex;gap:10px;align-items:flex-end;
+ padding:10px;border:1px solid #7185c055;border-radius:17px;background:#111d35
+}
+textarea{
+ flex:1;resize:none;max-height:130px;min-height:42px;
+ padding:12px 8px;border:0;outline:0;background:transparent;
+ color:white;font:14px Arial
+}
+textarea::placeholder{color:#8291ad}
+.send{
+ width:45px;height:45px;border:0;border-radius:13px;
+ color:#07111e;font-size:20px;font-weight:bold;
+ background:linear-gradient(135deg,var(--cyan),#ad91ff);cursor:pointer
+}
+.send:disabled{opacity:.4}
+.hint{text-align:center;font-size:10px;color:#70809d;margin-top:10px}
+@media(max-width:700px){
+ .app{padding:6px}.sidebar{display:none}
+ .main{border-radius:16px}header{padding:12px}
+ .name{font-size:14px}.by{font-size:9px;padding-left:7px}
+ .messages{padding:20px 12px}.composer-area{padding:10px}
+ .welcome{margin-top:13vh}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="sidebar">
+  <div class="logo">ABNEX AI</div>
+  <div class="sub">NEXT GENERATION INTELLIGENCE</div>
+  <button class="new" onclick="newChat()">＋ New Conversation</button>
+  <div class="section">CHAT HISTORY</div>
+  <div class="history" id="history"></div>
+  <div class="footer">
+   ABHINOVA AI<br>
+   Developed by ABNEX AI<br>
+   <span style="color:#55e5ff">● Interface Ready</span>
+  </div>
+ </aside>
+
+ <main class="main">
+  <header>
+   <div class="brand">
+    <div class="mark">✦</div>
+    <div class="name">ABHINOVA</div>
+    <div class="by">Developed by ABNEX AI</div>
+   </div>
+   <div class="online">AI INTERFACE</div>
+  </header>
+
+  <section class="messages" id="messages">
+   <div class="welcome" id="welcome">
+    <div class="hero">✦</div>
+    <h1>Meet ABHINOVA</h1>
+    <p>A new era of intelligence begins here.<br>
+    Ask questions. Discover ideas. Explore the future.</p>
+    <div class="suggestions">
+     <button onclick="suggest('Explain artificial intelligence simply')">🤖 Artificial Intelligence</button>
+     <button onclick="suggest('Give me a creative science project idea')">💡 Project Ideas</button>
+     <button onclick="suggest('Teach me something fascinating')">🌌 Discover Something</button>
+    </div>
+   </div>
+  </section>
+
+  <div class="composer-area">
+   <div class="composer">
+    <textarea id="prompt" rows="1" placeholder="Ask ABHINOVA anything..."></textarea>
+    <button class="send" id="send" onclick="sendMessage()">➤</button>
+   </div>
+   <div class="hint">ABHINOVA can make mistakes. Verify important information.</div>
+  </div>
+ </main>
+</div>
+
+<script>
+// Set this to your deployed Cloudflare Worker URL.
+// Keep all API keys on the server, never in this file.
+const API_URL = "https://vicnex-api.verma-ujjwal2014.workers.dev/";
+
+let conversation=[];
+let currentId=null;
+let chats=JSON.parse(localStorage.getItem("abhinova_chats")||"[]");
+
+const messagesEl=document.getElementById("messages");
+const promptEl=document.getElementById("prompt");
+const sendBtn=document.getElementById("send");
+
+function save(){
+ localStorage.setItem("abhinova_chats",JSON.stringify(chats));
+ renderHistory();
+}
+function renderHistory(){
+ const box=document.getElementById("history");
+ box.innerHTML="";
+ chats.slice().reverse().forEach((chat,i)=>{
+  const item=document.createElement("div");
+  item.textContent=chat.title;
+  item.onclick=()=>loadChat(chats.length-1-i);
+  box.appendChild(item);
+ });
+}
+function loadChat(i){
+ const chat=chats[i];if(!chat)return;
+ currentId=chat.id;conversation=[...chat.messages];
+ messagesEl.innerHTML="";
+ conversation.forEach(m=>addMessage(m.role,m.content));
+}
+function newChat(){
+ currentId=null;conversation=[];
+ showWelcome();
+}
+function showWelcome(){
+ messagesEl.innerHTML=`
+ <div class="welcome" id="welcome">
+ <div class="hero">✦</div><h1>Meet ABHINOVA</h1>
+ <p>A new era of intelligence begins here.<br>Ask questions. Discover ideas. Explore the future.</p>
+ <div class="suggestions">
+ <button onclick="suggest('Explain artificial intelligence simply')">🤖 Artificial Intelligence</button>
+ <button onclick="suggest('Give me a creative science project idea')">💡 Project Ideas</button>
+ <button onclick="suggest('Teach me something fascinating')">🌌 Discover Something</button>
+ </div></div>`;
+}
+function suggest(text){promptEl.value=text;sendMessage()}
+function addMessage(role,content){
+ const row=document.createElement("div");
+ row.className="message "+(role==="user"?"user":"assistant");
+ const avatar=document.createElement("div");
+ avatar.className="avatar";avatar.textContent=role==="user"?"👤":"✦";
+ const bubble=document.createElement("div");
+ bubble.className="bubble";bubble.textContent=content;
+ row.append(avatar,bubble);messagesEl.appendChild(row);
+ messagesEl.scrollTop=messagesEl.scrollHeight;
+}
+async function sendMessage(){
+ const text=promptEl.value.trim();
+ if(!text||sendBtn.disabled)return;
+ document.getElementById("welcome")?.remove();
+ promptEl.value="";promptEl.style.height="auto";
+ addMessage("user",text);
+ conversation.push({role:"user",content:text});
+ sendBtn.disabled=true;
+
+ const waiting=document.createElement("div");
+ waiting.className="message";
+ waiting.innerHTML='<div class="avatar">✦</div><div class="bubble">ABHINOVA is thinking...</div>';
+ messagesEl.appendChild(waiting);
+
+ try{
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({messages:conversation})
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.details||data.error||"API error "+response.status);
+  const reply=data.reply||data.choices?.[0]?.message?.content;
+  if(!reply)throw new Error("No AI reply received");
+  waiting.remove();
+  addMessage("assistant",reply);
+  conversation.push({role:"assistant",content:reply});
+
+  const id=currentId||Date.now();
+  currentId=id;
+  const index=chats.findIndex(c=>c.id===id);
+  const chat={
+   id,title:conversation.find(m=>m.role==="user").content.slice(0,35),
+   messages:conversation
+  };
+  if(index>=0)chats[index]=chat;else chats.push(chat);
+  save();
+ }catch(error){
+  waiting.remove();
+  addMessage("assistant","Connection error: "+error.message);
+ }
+ sendBtn.disabled=false;
+ promptEl.focus();
+}
+promptEl.addEventListener("input",()=>{
+ promptEl.style.height="auto";
+ promptEl.style.height=Math.min(promptEl.scrollHeight,130)+"px";
+});
+promptEl.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}
+});
+renderHistory();
+</script>
+</body>
+</html>
