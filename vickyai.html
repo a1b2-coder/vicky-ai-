@@ -3,213 +3,299 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vicky AI | Powered by ABNEX AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VICNEX COLLAB AI</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#070b16;color:#edf4ff;
- font-family:Inter,Arial,sans-serif;
- height:100vh;display:flex;overflow:hidden
-}
-.sidebar{
- width:270px;background:#0d1424;border-right:1px solid #202b40;
- padding:22px;display:flex;flex-direction:column;gap:22px
-}
-.brand{font-size:22px;font-weight:800;color:#fff}
-.brand span{color:#29d9f5}
-.power{font-size:11px;color:#8b9bb5;margin-top:6px}
-.owner{padding:15px;border:1px solid #25455c;
- background:#111f31;border-radius:14px;font-size:13px}
-.owner b{color:#37dff5}
-.section{font-size:11px;color:#8294ae;letter-spacing:2px}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mode,.quick,.clear{
- background:#131e31;border:1px solid #263750;color:#dceaff;
- padding:11px;border-radius:10px;cursor:pointer
-}
-.mode.active{border-color:#22d3ee;color:#22d3ee}
-.quick{width:100%;text-align:left;margin-top:8px;font-size:12px}
-.clear{margin-top:auto;color:#ff9b9b}
-main{flex:1;display:flex;flex-direction:column;min-width:0}
-header{padding:19px 25px;border-bottom:1px solid #202b40;
- display:flex;justify-content:space-between;align-items:center}
-header small{color:#7e91ac}
-#chat{flex:1;overflow:auto;padding:25px;display:flex;
- flex-direction:column;gap:20px}
-.message{max-width:780px;width:fit-content;padding:15px 18px;
- border-radius:15px;line-height:1.65;white-space:pre-wrap}
-.user{align-self:flex-end;background:#12334a;border:1px solid #1e617d}
-.bot{align-self:flex-start;background:#111c2e;border:1px solid #25354d}
-.composer{padding:18px 24px 25px;border-top:1px solid #202b40}
-form{max-width:900px;margin:auto;display:flex;gap:10px;
- background:#111c2e;border:1px solid #30445f;padding:10px;border-radius:15px}
-textarea{flex:1;resize:none;background:transparent;color:white;
- border:0;outline:0;padding:10px;font:inherit;max-height:130px}
-button:disabled{opacity:.5;cursor:not-allowed}
-#send{background:linear-gradient(120deg,#22d3ee,#8b5cf6);
- border:0;border-radius:10px;padding:0 20px;font-weight:bold;cursor:pointer}
-@media(max-width:700px){
- .sidebar{display:none}
- header{padding:15px}
- #chat{padding:15px}
- .composer{padding:12px}
+:root{--bg:#080d18;--panel:#101a2b;--line:#24334b;--text:#eef4ff;--muted:#94a5bf;--accent:#36d6ff}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;height:100vh;overflow:hidden}
+.app{display:flex;height:100vh}
+.sidebar{width:260px;background:#0b1220;border-right:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:18px}
+.logo{font-size:21px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--accent)}
+.tag{font-size:11px;color:var(--muted);margin-top:-13px}
+.newchat{padding:13px;border:1px solid var(--line);border-radius:10px;background:#142239;color:white;cursor:pointer;font-size:14px}
+.newchat:hover{border-color:var(--accent)}
+.history-title{font-size:11px;color:var(--muted);letter-spacing:1px}
+.history{overflow:auto;display:flex;flex-direction:column;gap:6px}
+.history button{background:transparent;border:0;color:#b9c7db;text-align:left;padding:10px;border-radius:8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history button:hover{background:#17243a}
+.sidebar-bottom{margin-top:auto;color:var(--muted);font-size:12px;line-height:1.7}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px}
+.topname{font-weight:bold;font-size:15px}
+.status{font-size:12px;color:#62e6a3}
+.chat{flex:1;overflow-y:auto;padding:30px 20px}
+.welcome{text-align:center;margin:10vh auto 35px;max-width:650px}
+.orb{width:65px;height:65px;border-radius:22px;background:linear-gradient(135deg,#20c9ff,#735cff);display:grid;place-items:center;margin:auto;font-size:29px;box-shadow:0 0 40px #24baff33}
+.welcome h1{font-size:34px;margin:22px 0 10px}
+.welcome h1 span{color:var(--accent)}
+.welcome p{color:var(--muted);line-height:1.6}
+.suggestions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}
+.suggestion{background:#111e32;color:#cbd8ed;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.suggestion:hover{border-color:var(--accent)}
+.messages{max-width:850px;margin:auto;display:flex;flex-direction:column;gap:20px}
+.message{display:flex;gap:12px;align-items:flex-start;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.avatar{min-width:34px;height:34px;border-radius:11px;background:#17334a;display:grid;place-items:center;font-size:13px;font-weight:bold}
+.user .avatar{background:#303050}
+.content{padding:6px 0;min-width:0}
+.content p{margin:0}
+.copy{display:block;margin-top:10px;background:transparent;border:1px solid var(--line);color:var(--muted);padding:5px 10px;border-radius:6px;cursor:pointer}
+.composer-area{padding:15px 20px 20px;border-top:1px solid var(--line)}
+.composer{max-width:850px;margin:auto;display:flex;align-items:flex-end;gap:10px;background:#111d30;border:1px solid #344761;border-radius:17px;padding:10px}
+textarea{flex:1;resize:none;background:transparent;border:0;outline:0;color:white;font:15px Arial;min-height:30px;max-height:150px;padding:8px}
+textarea::placeholder{color:#8192aa}
+.send{height:40px;width:43px;border:0;border-radius:11px;background:var(--accent);color:#06111c;font-size:20px;cursor:pointer;font-weight:bold}
+.send:disabled{opacity:.4;cursor:not-allowed}
+.disclaimer{text-align:center;color:#7788a0;font-size:11px;margin-top:10px}
+.typing{color:var(--muted);font-size:13px}
+@media(max-width:650px){
+.sidebar{width:65px;padding:12px 8px;align-items:center}
+.logo{font-size:12px;writing-mode:vertical-rl}
+.tag,.history-title,.history,.sidebar-bottom{display:none}
+.newchat{font-size:0;width:45px;height:45px}
+.newchat:after{content:"+";font-size:24px}
+.topbar{padding:0 14px}
+.chat{padding:20px 13px}
+.welcome h1{font-size:27px}
+.suggestion{font-size:12px}
 }
 </style>
 </head>
 <body>
+<div class="app">
+
 <aside class="sidebar">
- <div>
-  <div class="brand">VICKY <span>AI</span></div>
-  <div class="power">POWERED BY ABNEX AI</div>
- </div>
- <div class="owner">
-  <b>● SYSTEM ONLINE</b><br><br>
-  Personal AI Assistant<br>
-  Created by Vicky
- </div>
- <div>
-  <div class="section">PERSONALITY MODE</div>
-  <div class="modes">
-   <button class="mode active" data-mode="Helpful">Helpful</button>
-   <button class="mode" data-mode="Creative">Creative</button>
-   <button class="mode" data-mode="Concise">Concise</button>
-   <button class="mode" data-mode="Technical">Technical</button>
+  <div class="logo">VICNEX <span>AI</span></div>
+  <div class="tag">COLLAB ARTIFICIAL INTELLIGENCE</div>
+  <button class="newchat" onclick="newChat()">＋ New Chat</button>
+  <div class="history-title">RECENT CHATS</div>
+  <div class="history" id="history"></div>
+  <div class="sidebar-bottom">
+    <b>VICNEX COLLAB AI</b><br>
+    Created by Abhinav & Vicky<br>
+    Version 1.0
   </div>
- </div>
- <div>
-  <div class="section">QUICK PROMPTS</div>
-  <button class="quick" data-prompt="Give me five futuristic AI project ideas.">Generate AI ideas</button>
-  <button class="quick" data-prompt="Teach me Python step by step.">Learn Python</button>
-  <button class="quick" data-prompt="Explain quantum physics simply.">Explore science</button>
-  <button class="quick" data-prompt="Help me build a website.">Build a website</button>
- </div>
- <button class="clear" id="clear">Clear conversation</button>
- <div class="power">VICKY AI © 2026<br>Powered by ABNEX AI</div>
 </aside>
 
-<main>
-<header>
- <div><b>Vicky AI</b><br><small>Powered by ABNEX AI</small></div>
- <small id="modeLabel">Mode: Helpful</small>
-</header>
+<main class="main">
+  <header class="topbar">
+    <div class="topname">VICNEX COLLAB AI</div>
+    <div class="status">● System Ready</div>
+  </header>
 
-<div id="chat"></div>
+  <section class="chat" id="chat">
+    <div class="welcome" id="welcome">
+      <div class="orb">✦</div>
+      <h1>Welcome to <span>VICNEX</span></h1>
+      <p>Your collaborative AI assistant.<br>Ask questions. Explore ideas. Create something extraordinary.</p>
+      <div class="suggestions">
+        <button class="suggestion" onclick="suggest('Explain quantum physics simply')">⚛ Quantum Physics</button>
+        <button class="suggestion" onclick="suggest('Help me create a website')">⌨ Create a Website</button>
+        <button class="suggestion" onclick="suggest('Tell me something fascinating about space')">🚀 Explore Space</button>
+      </div>
+    </div>
+    <div class="messages" id="messages"></div>
+  </section>
 
-<div class="composer">
- <form id="form">
-  <textarea id="prompt" rows="1" placeholder="Ask Vicky AI anything..."></textarea>
-  <button id="send" type="submit">SEND ➤</button>
- </form>
-</div>
+  <footer class="composer-area">
+    <div class="composer">
+      <textarea id="input" rows="1" placeholder="Message VICNEX AI..." onkeydown="handleKey(event)" oninput="resizeInput(this)"></textarea>
+      <button class="send" id="send" onclick="sendMessage()">➤</button>
+    </div>
+    <div class="disclaimer">VICNEX COLLAB AI · AI responses may contain mistakes</div>
+  </footer>
 </main>
+</div>
 
 <script>
-const chat=document.getElementById('chat');
-const form=document.getElementById('form');
-const promptBox=document.getElementById('prompt');
-const send=document.getElementById('send');
-const STORAGE='vicky_abnex_history';
-let mode='Helpful';
-let history=[];
+// =======================================
+// API CONFIGURATION
+// =======================================
 
-function addMessage(role,text,save=true){
- const el=document.createElement('div');
- el.className='message '+(role==='user'?'user':'bot');
- el.textContent=text;
- chat.appendChild(el);
- chat.scrollTop=chat.scrollHeight;
- if(save){
-  history.push({role:role==='user'?'user':'assistant',content:text});
-  localStorage.setItem(STORAGE,JSON.stringify(history));
- }
- return el;
+// Put your secure backend URL here.
+// Do not publish a secret API key in HTML.
+const API_URL = "";
+const API_KEY = "";
+
+let conversations = JSON.parse(localStorage.getItem("vicnex_chats") || "[]");
+let currentId = Date.now();
+let currentMessages = [];
+let busy = false;
+
+const input = document.getElementById("input");
+const messages = document.getElementById("messages");
+const welcome = document.getElementById("welcome");
+
+function save(){
+  if(!currentMessages.length)return;
+  let item=conversations.find(x=>x.id===currentId);
+  if(!item){
+    item={id:currentId,title:currentMessages[0].text.slice(0,35),messages:[]};
+    conversations.unshift(item);
+  }
+  item.messages=currentMessages;
+  localStorage.setItem("vicnex_chats",JSON.stringify(conversations));
+  renderHistory();
 }
 
-function welcome(){
- addMessage('assistant',
- 'Welcome to Vicky AI!\\nPowered by ABNEX AI.\\n\\nI am ready to help you with coding, science, creativity and much more. What would you like to explore?');
-}
-
-try{
- history=JSON.parse(localStorage.getItem(STORAGE)||'[]');
-}catch(e){history=[]}
-
-if(history.length){
- history.forEach(m=>addMessage(m.role,m.content,false));
-}else welcome();
-
-document.querySelectorAll('.mode').forEach(btn=>{
- btn.onclick=()=>{
-  mode=btn.dataset.mode;
-  document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('modeLabel').textContent='Mode: '+mode;
- };
-});
-
-document.querySelectorAll('.quick').forEach(btn=>{
- btn.onclick=()=>{
-  promptBox.value=btn.dataset.prompt;
-  form.requestSubmit();
- };
-});
-
-document.getElementById('clear').onclick=()=>{
- if(!confirm('Clear all chat history?'))return;
- history=[];
- localStorage.removeItem(STORAGE);
- chat.innerHTML='';
- welcome();
-};
-
-form.onsubmit=async e=>{
- e.preventDefault();
- const text=promptBox.value.trim();
- if(!text||send.disabled)return;
-
- addMessage('user',text);
- promptBox.value='';
- send.disabled=true;
- send.textContent='...';
- const loading=addMessage('assistant','Vicky AI is thinking...');
-
- try{
-  const response=await fetch('/.netlify/functions/chat',{
-   method:'POST',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({
-    message:text,
-    mode:mode,
-    history:history.slice(-21,-1)
-   })
+function renderHistory(){
+  const box=document.getElementById("history");
+  box.innerHTML="";
+  conversations.forEach(c=>{
+    const b=document.createElement("button");
+    b.textContent="▸ "+c.title;
+    b.onclick=()=>loadChat(c.id);
+    box.appendChild(b);
   });
+}
 
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error||'AI service unavailable');
+function newChat(){
+  currentId=Date.now();
+  currentMessages=[];
+  messages.innerHTML="";
+  welcome.style.display="block";
+  input.focus();
+}
 
-  loading.textContent=data.reply||'No response received.';
-  history[history.length-1].content=loading.textContent;
-  localStorage.setItem(STORAGE,JSON.stringify(history));
+function loadChat(id){
+  const c=conversations.find(x=>x.id===id);
+  if(!c)return;
+  currentId=c.id;
+  currentMessages=c.messages.map(m=>({...m}));
+  messages.innerHTML="";
+  welcome.style.display="none";
+  currentMessages.forEach(m=>drawMessage(m.role,m.text));
+  scrollBottom();
+}
 
- }catch(error){
-  loading.textContent='Connection error: '+error.message+
-  '\\n\\nPlease check the Netlify Function and Gemini API configuration.';
-  history[history.length-1].content=loading.textContent;
-  localStorage.setItem(STORAGE,JSON.stringify(history));
- }finally{
-  send.disabled=false;
-  send.textContent='SEND ➤';
-  promptBox.focus();
- }
-};
+function suggest(text){
+  input.value=text;
+  sendMessage();
+}
 
-promptBox.addEventListener('keydown',e=>{
- if(e.key==='Enter'&&!e.shiftKey){
-  e.preventDefault();
-  form.requestSubmit();
- }
-});
+function handleKey(e){
+  if(e.key==="Enter"&&!e.shiftKey){
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+function resizeInput(el){
+  el.style.height="auto";
+  el.style.height=Math.min(el.scrollHeight,150)+"px";
+}
+
+function drawMessage(role,text){
+  const div=document.createElement("div");
+  div.className="message "+(role==="user"?"user":"assistant");
+
+  const avatar=document.createElement("div");
+  avatar.className="avatar";
+  avatar.textContent=role==="user"?"YOU":"V";
+
+  const content=document.createElement("div");
+  content.className="content";
+
+  const p=document.createElement("p");
+  p.textContent=text;
+  content.appendChild(p);
+
+  if(role==="assistant"){
+    const copy=document.createElement("button");
+    copy.className="copy";
+    copy.textContent="Copy answer";
+    copy.onclick=()=>{
+      navigator.clipboard.writeText(text);
+      copy.textContent="Copied!";
+      setTimeout(()=>copy.textContent="Copy answer",1200);
+    };
+    content.appendChild(copy);
+  }
+
+  div.append(avatar,content);
+  messages.appendChild(div);
+  return p;
+}
+
+async function getAIResponse(){
+  // Real API mode: connect your secure backend.
+  if(API_URL){
+    const response=await fetch(API_URL,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        ...(API_KEY?{"Authorization":"Bearer "+API_KEY}:{})
+      },
+      body:JSON.stringify({
+        messages:currentMessages.map(m=>({
+          role:m.role==="assistant"?"assistant":"user",
+          content:m.text
+        }))
+      })
+    });
+
+    if(!response.ok)throw new Error("API Error: "+response.status);
+
+    const data=await response.json();
+    return data.choices?.[0]?.message?.content ||
+           data.reply ||
+           "The AI returned an empty response.";
+  }
+
+  // Offline demonstration mode.
+  await new Promise(resolve=>setTimeout(resolve,800));
+  return "Welcome to VICNEX COLLAB AI!\n\nYour chat interface is working correctly. Connect a genuine AI API through the API configuration to enable intelligent answers.\n\nThis is currently demonstration mode, not a real AI response.";
+}
+
+async function sendMessage(){
+  const text=input.value.trim();
+  if(!text||busy)return;
+
+  busy=true;
+  document.getElementById("send").disabled=true;
+  welcome.style.display="none";
+
+  currentMessages.push({role:"user",text});
+  drawMessage("user",text);
+  input.value="";
+  resizeInput(input);
+  scrollBottom();
+
+  const loading=document.createElement("div");
+  loading.className="typing";
+  loading.textContent="VICNEX is thinking...";
+  messages.appendChild(loading);
+  scrollBottom();
+
+  try{
+    const answer=await getAIResponse();
+    loading.remove();
+    currentMessages.push({role:"assistant",text:answer});
+    drawMessage("assistant",answer);
+    save();
+  }catch(error){
+    loading.remove();
+    const errorText="Connection error: "+error.message+
+      "\n\nPlease check your API endpoint and backend configuration.";
+    currentMessages.push({role:"assistant",text:errorText});
+    drawMessage("assistant",errorText);
+    save();
+  }finally{
+    busy=false;
+    document.getElementById("send").disabled=false;
+    input.focus();
+    scrollBottom();
+  }
+}
+
+function scrollBottom(){
+  const chat=document.getElementById("chat");
+  chat.scrollTop=chat.scrollHeight;
+}
+
+renderHistory();
 </script>
 </body>
 </html>
+
